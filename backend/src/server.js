@@ -1,16 +1,26 @@
 import express from "express";
+import path from "path";
 import cors from "cors";
+import { ENV } from "./config/env.js";
 
 const app = express();
-app.use(cors());
+const __dirname = path.resolve();
 
-// app.use((req, res, next) => {
-// 	console.log("REQUEST RECEIVED:", req.method, req.originalUrl);
-// 	next();
-// });
+app.use(cors());
 
 app.get("/api/health", (req, res) => {
 	res.status(200).json({ message: "Success" });
 });
 
-app.listen(3000, () => console.log("Server is running"));
+//make app ready for deployment
+if (ENV.NODE_ENV === "production") {
+	app.use(express.static(path.join(__dirname, "../admin/dist")));
+
+	app.get("/{*any}", (req, res) => {
+		res.sendFile(path.join(__dirname, "../admin", "dist", "index.html"));
+	});
+}
+
+app.listen(ENV.PORT, () =>
+	console.log(`Server is running on port: ${ENV.PORT}`)
+);
