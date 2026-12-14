@@ -11,10 +11,16 @@
   "type": "module",
   "dependencies": {
     "@clerk/express": "^2.1.105",
+    "approve": "^0.0.12",
     "cloudinary": "^2.8.0",
     "cors": "^2.8.6",
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
+    "inngest": "^3.46.0",
+    "install-scripts": "^1.2.0",
     "mongoose": "^8.19.3"
+  },
+  "allowScripts": {
+    "inngest@3.46.0": true
   }
 }
