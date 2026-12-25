@@ -18,9 +18,11 @@
     "express": "^5.1.0",
     "inngest": "^3.54.2",
     "install-scripts": "^1.2.0",
-    "mongoose": "^8.19.3"
+    "mongoose": "^8.19.3",
+    "multer": "^2.5.0"
   },
   "allowScripts": {
-    "inngest@3.54.2": true
+    "inngest@3.54.2": true,
+    "multer@2.5.0": true
   }
 }
