@@ -30,6 +30,7 @@ export const adminOnly = (req, res, next) => {
 			.status(404)
 			.json({ message: "Unauthorised - user not found" });
 	}
+
 	if (req.user.email !== ENV.ADMIN_EMAIL) {
 		return res
 			.status(403)

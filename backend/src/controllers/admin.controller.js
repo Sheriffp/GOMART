@@ -100,6 +100,7 @@ export const getAllOrders = async (_, res) => {
 			.populate("user", "name email")
 			.populate("orderItems.product")
 			.sort({ createdAt: -1 });
+
 		res.status(200).json({ orders });
 	} catch (error) {
 		console.error("Error fetching orders", error);
@@ -153,9 +154,11 @@ export const getDashboardStats = async (_, res) => {
 	try {
 		const totalOrders = await Order.countDocuments();
 
-		const revenueResult = await Order.aggregate({
-			$group: { _id: null, total: { $sum: "$totalPrice" } }
-		});
+		const revenueResult = await Order.aggregate([
+			{
+				$group: { _id: null, total: { $sum: "$totalPrice" } }
+			}
+		]);
 
 		const totalRevenue = revenueResult[0]?.total || 0;
 		const totalCustomers = await User.countDocuments();
@@ -168,7 +171,7 @@ export const getDashboardStats = async (_, res) => {
 			totalOrders
 		});
 	} catch (error) {
-		console.error("Error fetching stats", error);
+		console.error("Error in getDashboardStats controller", error);
 		res.status(500).json({ message: "Internal server error" });
 	}
 };

@@ -19,8 +19,8 @@ router.post("/products", upload.array("images", 3), createProduct);
 router.get("/products", getAllProducts);
 router.put("/product/:id", upload.array("images", 3), updateProduct);
 
-router.get("/order", getAllOrders);
-router.patch("/order/:orderId/status", updateOrderStatus);
+router.get("/orders", getAllOrders);
+router.patch("/orders/:orderId/status", updateOrderStatus);
 
 router.get("/customers", getAllCustomers);
 router.get("/stats", getDashboardStats);
